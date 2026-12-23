@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "depircheaper-complexity-v2-copy",
+  "rules_path": "rules.md",
+  "review_standard": "depircheaper-complexity-v2-copy-review-v1",
+  "objectives": [
+    {
+      "name": "server_work_growth",
+      "direction": "-",
+      "unit": "exponent of N",
+      "semantics": "Growth index of the proved upper envelope for total online server bit operations, including address generation (U), in the bit-cost model of rules.md.",
+      "score_source": {
+        "claim": 4
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "name": "storage_growth",
+      "direction": "-",
+      "unit": "exponent of N",
+      "semantics": "Growth index of the proved upper envelope for maximum persistent bits stored on one server (S), in the bit-cost model of rules.md.",
+      "score_source": {
+        "claim": 1
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "name": "communication_growth",
+      "direction": "-",
+      "unit": "exponent of N",
+      "semantics": "Growth index of the proved upper envelope for total communicated bits across both queries and both replies (C), in the bit-cost model of rules.md.",
+      "score_source": {
+        "claim": 2
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "name": "preprocessing_growth",
+      "direction": "-",
+      "unit": "exponent of N",
+      "semantics": "Growth index of the proved upper envelope for total preprocessing bit operations across both servers (P), in the bit-cost model of rules.md.",
+      "score_source": {
+        "claim": 3
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "name": "client_work_growth",
+      "direction": "-",
+      "unit": "exponent of N",
+      "semantics": "Growth index of the proved upper envelope for total client bit operations, including randomness and decoding (L), in the bit-cost model of rules.md.",
+      "score_source": {
+        "claim": 5
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "pir-complexity-pareto-v2"
+    },
+    "validity": {
+      "version": "pir-joint-bounds-v2"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "pir-complexity-pareto-v2"
+        },
+        "instructions": "Check every structured bound and rational growth index against its proof. Use only the five declared scores for U, S, C, P and L in that order. No partial credit or inference of a missing bound. Retain the full reviewed envelopes for frontier comparisons."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "pir-joint-bounds-v2"
+        },
+        "instructions": "Require all six claims in the specified order for one uniform construction. Check every privacy distribution, reconstruction identity, and cost on all branches. Reject missing evidence, incorrect resource labels, invalid expressions and unmatched claims."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-luna"
+  },
+  "limits": {
+    "max_followups": 0,
+    "total_seconds": 600,
+    "initial_seconds": 600,
+    "followup_seconds": 600,
+    "total_review_seconds": 2400,
+    "run_seconds": 120
+  },
+  "structured_claims": "atomic-v1",
+  "structured_metrics": {
+    "version": "structured-metrics-v1",
+    "path": "pir",
+    "envelope": {
+      "version": "pir-bounds-v1",
+      "comparator": "asymptotic-v1",
+      "scope": "pir-two-server-db-bit-length",
+      "model": "pir-uniform-bit-ram-v1",
+      "notation": "big-o"
+    },
+    "value": "bound",
+    "resources": [
+      {
+        "claim": 4,
+        "key": "server_work",
+        "match": {
+          "resource": "U"
+        }
+      },
+      {
+        "claim": 1,
+        "key": "storage",
+        "match": {
+          "resource": "S"
+        }
+      },
+      {
+        "claim": 2,
+        "key": "communication",
+        "match": {
+          "resource": "C"
+        }
+      },
+      {
+        "claim": 3,
+        "key": "preprocessing",
+        "match": {
+          "resource": "P"
+        }
+      },
+      {
+        "claim": 5,
+        "key": "client_work",
+        "match": {
+          "resource": "L"
+        }
+      }
+    ]
+  }
+}

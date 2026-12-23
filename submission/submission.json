@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "title": "Two masked evaluations with local finite differences",
+  "claims": [
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on total probes of stored database bits by both servers (Q) is O(2^((41/50)n)) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 41/50.",
+      "structured": {
+        "resource": "Q",
+        "bound": {
+          "nPower": "0",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "41/50"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ]
+    },
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on maximum persistent bits stored on one server (S) is O(2^n n) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 1.",
+      "structured": {
+        "resource": "S",
+        "bound": {
+          "nPower": "1",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "1"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ],
+      "score": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on total communicated bits across both queries and both replies (C) is O(2^((41/50)n)) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 41/50.",
+      "structured": {
+        "resource": "C",
+        "bound": {
+          "nPower": "0",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "41/50"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ],
+      "score": {
+        "numerator": "41",
+        "denominator": "50"
+      }
+    },
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on total preprocessing bit operations across both servers (P) is O(2^n n^3) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 1.",
+      "structured": {
+        "resource": "P",
+        "bound": {
+          "nPower": "3",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "1"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ],
+      "score": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on total online server bit operations, including address generation (U) is O(2^((41/50)n) n^4) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 41/50.",
+      "structured": {
+        "resource": "U",
+        "bound": {
+          "nPower": "4",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "41/50"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ],
+      "score": {
+        "numerator": "41",
+        "denominator": "50"
+      }
+    },
+    {
+      "statement": "For every N >= 2 and n = ceil(log2 N), the uniform two-server protocol in proof.md with m minimal such that binom(m,floor(m/2)) >= N, D = floor(m/2) and k = floor(D/2) has perfect correctness and perfect single-server privacy with no client hint. Jointly with the other five claims for this protocol, the bound on total client bit operations, including randomness and decoding (L) is O(2^((41/50)n) n^4) as N grows, uniformly over all databases, indices and coins. The growth index of this envelope is 41/50.",
+      "structured": {
+        "resource": "L",
+        "bound": {
+          "nPower": "4",
+          "exponent": [
+            {
+              "nPower": "1",
+              "logPower": "0",
+              "coefficient": "41/50"
+            }
+          ],
+          "logPower": "0",
+          "coefficient": "1"
+        }
+      },
+      "evidence": [
+        "proof.md"
+      ],
+      "score": {
+        "numerator": "41",
+        "denominator": "50"
+      }
+    }
+  ],
+  "experiments": []
+}

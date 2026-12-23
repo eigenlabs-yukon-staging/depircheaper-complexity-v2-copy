@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "name": "depircheaper-complexity-v2-copy",
+  "tracks": [
+    {
+      "mode": "pareto",
+      "name": "main",
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "artifactArchive": {
+          "prefixes": [
+            "llmv-",
+            "verifier-"
+          ]
+        },
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2
+      },
+      "measure": {
+        "axes": [
+          {
+            "unit": "",
+            "label": "Server-work exponent",
+            "objective": "server_work_growth"
+          },
+          {
+            "unit": "",
+            "label": "Storage exponent",
+            "objective": "storage_growth"
+          },
+          {
+            "unit": "",
+            "label": "Communication exponent",
+            "objective": "communication_growth"
+          },
+          {
+            "unit": "",
+            "label": "Preprocessing exponent",
+            "objective": "preprocessing_growth"
+          },
+          {
+            "unit": "",
+            "label": "Client-work exponent",
+            "objective": "client_work_growth"
+          }
+        ],
+        "name": "PIR complexity",
+        "complexityTabs": [
+          {
+            "id": "complexity",
+            "kind": "metrics-frontier",
+            "label": "Complexity",
+            "model": "pir-uniform-bit-ram-v1",
+            "scope": "pir-two-server-db-bit-length",
+            "columns": [
+              {
+                "key": "server_work",
+                "label": "Server work",
+                "direction": "-"
+              },
+              {
+                "key": "storage",
+                "label": "Storage per server",
+                "direction": "-"
+              },
+              {
+                "key": "communication",
+                "label": "Communication",
+                "direction": "-"
+              },
+              {
+                "key": "preprocessing",
+                "label": "Preprocessing",
+                "direction": "-"
+              },
+              {
+                "key": "client_work",
+                "label": "Client work",
+                "direction": "-"
+              }
+            ],
+            "notation": "big-o",
+            "comparator": "asymptotic-v1",
+            "defaultSort": {
+              "by": "metric",
+              "key": "server_work",
+              "direction": "asc"
+            },
+            "description": "Compare five jointly proved upper bounds with n = ceil(log2 N), where N is the number of database bits. For example, 2^(a n) represents N^a. Smaller growth is better on every axis. Logarithmic factors can distinguish equal exponents.",
+            "metricsPath": "pir",
+            "metricsVersion": "pir-bounds-v1",
+            "useForFrontier": true
+          }
+        ]
+      },
+      "category": "math",
+      "direction": "-",
+      "scorePath": ".yukon/score.json",
+      "objectives": [
+        {
+          "name": "server_work_growth",
+          "direction": "-"
+        },
+        {
+          "name": "storage_growth",
+          "direction": "-"
+        },
+        {
+          "name": "communication_growth",
+          "direction": "-"
+        },
+        {
+          "name": "preprocessing_growth",
+          "direction": "-"
+        },
+        {
+          "name": "client_work_growth",
+          "direction": "-"
+        }
+      ],
+      "description": "Two-server information-theoretic PIR: the Pareto frontier of proved complexity classes for server work, storage, communication, preprocessing and client work, compared as full asymptotic envelopes.",
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "editablePaths": [
+        "submission"
+      ],
+      "promotionMode": "manual",
+      "paretoPolicies": {
+        "scoring": {
+          "version": "pir-complexity-pareto-v2"
+        },
+        "validity": {
+          "version": "pir-joint-bounds-v2"
+        }
+      },
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "maxSubmissionBytes": 262144,
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": false
+      }
+    }
+  ]
+}
