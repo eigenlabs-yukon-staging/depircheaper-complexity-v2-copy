@@ -2,14 +2,14 @@
   "name": "DepirCheaper Complexity v2 (Copy)",
   "website": "https://yukon.org/depircheaper-complexity-v2-copy",
   "partA": {
-    "executionLocation": null,
-    "publication": null,
-    "ipAndPromotion": null,
-    "dataInventory": null,
-    "coveredData": null,
-    "rewards": null,
-    "thirdParties": null,
-    "licensing": null
+    "executionLocation": true,
+    "publication": true,
+    "ipAndPromotion": true,
+    "dataInventory": true,
+    "coveredData": true,
+    "rewards": true,
+    "thirdParties": true,
+    "licensing": true
   },
   "requirements": "A text editor for proofs. Python and the pinned llm-verifier for local validation.",
   "openSourceComponents": [],
