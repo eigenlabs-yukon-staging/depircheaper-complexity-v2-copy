@@ -1,0 +1,1 @@
+"""Local format validation."""

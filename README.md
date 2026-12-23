@@ -4,7 +4,7 @@ Prove that one two-server retrieval protocol attains all six bounds in [the rule
 
 Edit `submission/submission.json` and `submission/proof.md`. Run `llm-verifier check --root .` with the pinned verifier before submitting. This checks the package and leaves mathematical correctness to review.
 
-This development draft reconstructs the public challenge at `eigenlabs/depircheaper-complexity-v2/main` from the scoring manifest and reported baseline at `d1b3e7d`. The rules, verifier configuration and baseline proof were written for this copy. `python check_bounds.py` is optional and independent of hosted review.
+This draft uses the supplied DepirCheaper Complexity v2 rules and verifier, with a distinct copy ID. The reference proof and local validation utilities were reconstructed for this copy. Run `python -m checkers.pir_claims` to validate the format and `python -m unittest discover -s tests` to run the local tests. These commands do not call the reviewer. For a construction, supply six claims in order T, S, C, P, U, L. Research-only entries use string claims. Only the hosted workflow can issue official results.
 
 <!-- llm-verifier:solver-guidance:begin -->
 ## Preparing a submission

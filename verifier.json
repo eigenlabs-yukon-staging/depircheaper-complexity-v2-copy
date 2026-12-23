@@ -2,13 +2,13 @@
   "version": 1,
   "id": "depircheaper-complexity-v2-copy",
   "rules_path": "rules.md",
-  "review_standard": "depircheaper-complexity-v2-copy-review-v1",
+  "review_standard": "pir-complexity-bounds-v1",
   "objectives": [
     {
       "name": "server_work_growth",
       "direction": "-",
-      "unit": "exponent of N",
-      "semantics": "Growth index of the proved upper envelope for total online server bit operations, including address generation (U), in the bit-cost model of rules.md.",
+      "unit": "polynomial growth index (exponent of N)",
+      "semantics": "k(B_U) = limsup_{n->inf} log2 B_U(n) / n, where N is the database size in bits, n = ceil(log2 N), and B_U is the pir-bounds-v1 bound in the structured object of claim 4; equivalently the exponent a of N in N^(a+o(1)). Scored only after joint acceptance of correctness, perfect one-server privacy and all six full structured bounds. U is total online bit operations of both servers for one retrieval, including memory accesses, addressing, arithmetic and response generation. Score a proved exponent-only declaration at its alpha. The five full reviewed bounds determine hosted dominance. A fallback on a ranked axis provides a numeric score but no comparable formula. One of five Pareto axes (U,S,C,P,L); no resource has an admission cap. T is reported, not scored. Research string claims remain unscored.",
       "score_source": {
         "claim": 4
       },
@@ -20,8 +20,8 @@
     {
       "name": "storage_growth",
       "direction": "-",
-      "unit": "exponent of N",
-      "semantics": "Growth index of the proved upper envelope for maximum persistent bits stored on one server (S), in the bit-cost model of rules.md.",
+      "unit": "polynomial growth index (exponent of N)",
+      "semantics": "k(B_S) = limsup_{n->inf} log2 B_S(n) / n, where N is the database size in bits, n = ceil(log2 N), and B_S is the pir-bounds-v1 bound in the structured object of claim 1; equivalently the exponent a of N in N^(a+o(1)). Scored only after joint acceptance of correctness, perfect one-server privacy and all six full structured bounds. S is the maximum over the two servers of persistent stored bits, including metadata, keys and auxiliary state; per server, not total, and uncapped. Score a proved exponent-only declaration at its alpha. The five full reviewed bounds determine hosted dominance. A fallback on a ranked axis provides a numeric score but no comparable formula. One of five Pareto axes (U,S,C,P,L); no resource has an admission cap. T is reported, not scored. Research string claims remain unscored.",
       "score_source": {
         "claim": 1
       },
@@ -33,8 +33,8 @@
     {
       "name": "communication_growth",
       "direction": "-",
-      "unit": "exponent of N",
-      "semantics": "Growth index of the proved upper envelope for total communicated bits across both queries and both replies (C), in the bit-cost model of rules.md.",
+      "unit": "polynomial growth index (exponent of N)",
+      "semantics": "k(B_C) = limsup_{n->inf} log2 B_C(n) / n, where N is the database size in bits, n = ceil(log2 N), and B_C is the pir-bounds-v1 bound in the structured object of claim 2; equivalently the exponent a of N in N^(a+o(1)). Scored only after joint acceptance of correctness, perfect one-server privacy and all six full structured bounds. C counts total bits in both queries and both replies, including headers and any per-query setup information. Score a proved exponent-only declaration at its alpha. The five full reviewed bounds determine hosted dominance. A fallback on a ranked axis provides a numeric score but no comparable formula. One of five Pareto axes (U,S,C,P,L); no resource has an admission cap. T is reported, not scored. Research string claims remain unscored.",
       "score_source": {
         "claim": 2
       },
@@ -46,8 +46,8 @@
     {
       "name": "preprocessing_growth",
       "direction": "-",
-      "unit": "exponent of N",
-      "semantics": "Growth index of the proved upper envelope for total preprocessing bit operations across both servers (P), in the bit-cost model of rules.md.",
+      "unit": "polynomial growth index (exponent of N)",
+      "semantics": "k(B_P) = limsup_{n->inf} log2 B_P(n) / n, where N is the database size in bits, n = ceil(log2 N), and B_P is the pir-bounds-v1 bound in the structured object of claim 3; equivalently the exponent a of N in N^(a+o(1)). Scored only after joint acceptance of correctness, perfect one-server privacy and all six full structured bounds. P counts total bit operations of both servers' setup, including generating every persistent table and parameter. Score a proved exponent-only declaration at its alpha. The five full reviewed bounds determine hosted dominance. A fallback on a ranked axis provides a numeric score but no comparable formula. One of five Pareto axes (U,S,C,P,L); no resource has an admission cap. T is reported, not scored. Research string claims remain unscored.",
       "score_source": {
         "claim": 3
       },
@@ -59,8 +59,8 @@
     {
       "name": "client_work_growth",
       "direction": "-",
-      "unit": "exponent of N",
-      "semantics": "Growth index of the proved upper envelope for total client bit operations, including randomness and decoding (L), in the bit-cost model of rules.md.",
+      "unit": "polynomial growth index (exponent of N)",
+      "semantics": "k(B_L) = limsup_{n->inf} log2 B_L(n) / n, where N is the database size in bits, n = ceil(log2 N), and B_L is the pir-bounds-v1 bound in the structured object of claim 5; equivalently the exponent a of N in N^(a+o(1)). Scored only after joint acceptance of correctness, perfect one-server privacy and all six full structured bounds. L counts client query generation, local work and reconstruction in bit operations. Score a proved exponent-only declaration at its alpha. The five full reviewed bounds determine hosted dominance. A fallback on a ranked axis provides a numeric score but no comparable formula. One of five Pareto axes (U,S,C,P,L); no resource has an admission cap. T is reported, not scored. Research string claims remain unscored.",
       "score_source": {
         "claim": 5
       },
@@ -70,7 +70,7 @@
       }
     }
   ],
-  "allow_unscored": false,
+  "allow_unscored": true,
   "policies": {
     "scoring": {
       "version": "pir-complexity-pareto-v2"
@@ -85,7 +85,7 @@
         "selector": {
           "version": "pir-complexity-pareto-v2"
         },
-        "instructions": "Check every structured bound and rational growth index against its proof. Use only the five declared scores for U, S, C, P and L in that order. No partial credit or inference of a missing bound. Retain the full reviewed envelopes for frontier comparisons."
+        "instructions": "Apply rules.md, including the pir-bounds-v1 dialect. Return scores:null. Construction claims must be jointly proved as originally written. Each of the six claims, in order T,S,C,P,U,L, must carry a structured object with exactly version 'pir-bounds-v1', comparator 'asymptotic-v1', scope 'pir-two-server-db-bit-length', model 'pir-uniform-bit-ram-v1', notation 'big-o', resource equal to its letter, and bound. An explicit bound denotes B(n) = 2^(sum_i a_i n^p_i (log2 n)^q_i)  *n^nPower*  (log2 n)^logPower with n = ceil(log2 N) and N the database size in bits; it is a Big-O envelope with outer coefficient '1'. Verify that every structured bound is exactly the envelope written in its claim statement (neither stronger nor weaker) and that the proof establishes it, with every constant inside the exponent explicit (an unspecified constant inside 2^O(.) is not representable and must not be replaced by a guessed constant). For explicit bounds check canonical form (reduced rationals, like terms merged, a 2^(a log2 n) term folded into nPower, terms in decreasing (nPower, logPower), no exponent term with nPower<0 or with nPower=0 and logPower<=0) and that each explicit claim score equals the growth index: the coefficient of the exponent term with (nPower, logPower) = (1, 0) when that is the leading term, 0 when the leading term is smaller, and invalid when the leading term exceeds (1,0) (superpolynomial in N) or has a negative coefficient. Claims 4, 1, 2, 3 and 5 (U, S, C, P, L) supply the five objectives; claim 0 (T) is reported only. No offline admission job runs before this review, so treat any format, canonical-form or index mismatch as invalid. Research submissions have string claims and no numeric score. No estimate, citation alone, weakening or simulation establishes a bound. For any resource the only alternative to the explicit bound is a structured bound with exactly {\"kind\":\"exponent-only\",\"alpha\":\"41/50\"} (example alpha). Preserve every enclosing field, resource, claim order and proof.md evidence requirement. Check alpha is a canonical nonnegative rational string within the explicit power limits and equals the reduced claim score exactly. This alternative requires justification that the proved bound cannot be expressed explicitly. Require a joint proof of the N^(alpha+o(1)) upper bound, with residual tending to zero for one uniform construction and parameter schedule independent of epsilon. Reject unsupported o(1), fixed positive overhead, finite tests and schemes that change with epsilon. Accept no mixed or extra bound fields. Check explicit bounds on the remaining claims normally. A fallback earns alpha only after joint acceptance. All five ranked axes require explicit bounds for frontier comparison. T remains secondary. A zero exponent alone never establishes constant cost. Retain each original structured C bound even at exact zero for exact comparison on the frontier."
       }
     ],
     "validity": [
@@ -93,25 +93,32 @@
         "selector": {
           "version": "pir-joint-bounds-v2"
         },
-        "instructions": "Require all six claims in the specified order for one uniform construction. Check every privacy distribution, reconstruction identity, and cost on all branches. Reject missing evidence, incorrect resource labels, invalid expressions and unmatched claims."
+        "instructions": "Apply rules.md atomically to all original claims for the same uniform scheme and parameters. Require perfect correctness for every DB and index, exact one-server view privacy, and worst-case bit accounting for T,S,C,P,U,L. The database has N bits and n = ceil(log2 N); every structured envelope is a function of n. Check setup, distinct server encodings, address-generation costs, and preprocessing. Enforce the no-hint model: before a query the client holds only N, the public uniform algorithms and fresh randomness. Reject any construction whose query generation or reconstruction uses anything that depends on DB beyond the two answers, including a private or public client hint, any preprocessing output sent to the client, an offline phase, client or server state carried across queries, or bounds that hold only amortized over several queries. Offline/online PIR in the style of Corrigan-Gibbs-Kogan or Corrigan-Gibbs-Henzinger-Kogan is out of scope. Public parameters must not depend on DB, and the client's cost of computing any it uses counts in L. There are no resource caps: storage, communication, preprocessing, server work and client work are Pareto axes, so judge every declared bound exactly as written, however large, and never reject a construction for exceeding a former DepirCheaper budget, including the O(N log^2 N) per-server storage cap. S is the larger server's storage, not the total. Research submissions may establish a narrower, explicitly scoped theorem; they remain unscored. Every structured bound is part of the accepted claim: accept only if all six structured envelopes are proved exactly as stated, jointly for one scheme and parameter choice. Reject unresolved material proof gaps. For any resource the only alternative to the explicit bound is a structured bound with exactly {\"kind\":\"exponent-only\",\"alpha\":\"41/50\"} (example alpha). Preserve every enclosing field, resource, claim order and proof.md evidence requirement. Check alpha is a canonical nonnegative rational string within the explicit power limits and equals the reduced claim score exactly. This alternative requires justification that the proved bound cannot be expressed explicitly. Require a joint proof of the N^(alpha+o(1)) upper bound, with residual tending to zero for one uniform construction and parameter schedule independent of epsilon. Reject unsupported o(1), fixed positive overhead, finite tests and schemes that change with epsilon. Accept no mixed or extra bound fields. Check explicit bounds on the remaining claims normally. A fallback earns alpha only after joint acceptance. All five ranked axes require explicit bounds for frontier comparison. T remains secondary. A zero exponent alone never establishes constant cost. Retain each original structured C bound even at exact zero for exact comparison on the frontier."
       }
     ]
   },
   "provider": {
-    "model": "gpt-6-luna"
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 16384,
+    "timeout_seconds": 1200,
+    "max_attempts": 1
   },
   "limits": {
     "max_followups": 0,
+    "max_initial_runs": 0,
+    "total_review_seconds": 1200,
+    "total_provider_requests": 1,
     "total_seconds": 600,
     "initial_seconds": 600,
     "followup_seconds": 600,
-    "total_review_seconds": 2400,
     "run_seconds": 120
   },
   "structured_claims": "atomic-v1",
   "structured_metrics": {
     "version": "structured-metrics-v1",
     "path": "pir",
+    "value": "bound",
     "envelope": {
       "version": "pir-bounds-v1",
       "comparator": "asymptotic-v1",
@@ -119,7 +126,6 @@
       "model": "pir-uniform-bit-ram-v1",
       "notation": "big-o"
     },
-    "value": "bound",
     "resources": [
       {
         "claim": 4,

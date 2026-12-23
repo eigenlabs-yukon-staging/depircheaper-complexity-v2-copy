@@ -1,0 +1,45 @@
+{
+  "id": "complexity",
+  "kind": "metrics-frontier",
+  "label": "Complexity",
+  "model": "pir-uniform-bit-ram-v1",
+  "scope": "pir-two-server-db-bit-length",
+  "columns": [
+    {
+      "key": "server_work",
+      "label": "Server work",
+      "direction": "-"
+    },
+    {
+      "key": "storage",
+      "label": "Storage per server",
+      "direction": "-"
+    },
+    {
+      "key": "communication",
+      "label": "Communication",
+      "direction": "-"
+    },
+    {
+      "key": "preprocessing",
+      "label": "Preprocessing",
+      "direction": "-"
+    },
+    {
+      "key": "client_work",
+      "label": "Client work",
+      "direction": "-"
+    }
+  ],
+  "notation": "big-o",
+  "comparator": "asymptotic-v1",
+  "defaultSort": {
+    "by": "metric",
+    "key": "server_work",
+    "direction": "asc"
+  },
+  "description": "Compare five jointly proved upper bounds with n = ceil(log2 N), where N is the number of database bits. For example, 2^(a n) represents N^a. Smaller growth is better on every axis. Logarithmic factors can distinguish equal exponents.",
+  "metricsPath": "pir",
+  "metricsVersion": "pir-bounds-v1",
+  "useForFrontier": true
+}
